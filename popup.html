@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jitsi Auto Login</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo-area">
+        <div class="logo-icon">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 17L12 22L22 17" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M2 12L12 17L22 12" stroke="url(#logo-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <defs>
+              <linearGradient id="logo-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#6366F1"/>
+                <stop offset="0.5" stop-color="#8B5CF6"/>
+                <stop offset="1" stop-color="#EC4899"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand">
+          <h1>Jitsi Auto Login</h1>
+          <p class="subtitle">v1.0.0</p>
+        </div>
+      </div>
+      <div class="status-badge" id="statusBadge">
+        <span class="pulse-dot"></span>
+        <span class="status-text">Active</span>
+      </div>
+    </header>
+
+    <!-- Main Switch Card -->
+    <section class="control-card glass">
+      <div class="control-info">
+        <span class="label">Auto Click & Log-in</span>
+        <span class="desc">Enable automated Jitsi interactions</span>
+      </div>
+      <label class="toggle-switch">
+        <input type="checkbox" id="enableToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </section>
+
+    <!-- Active Site Info -->
+    <section class="site-card glass">
+      <div class="site-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+      <div class="site-details">
+        <span class="site-label">Current Tab</span>
+        <span class="site-name" id="currentSite">Detecting...</span>
+      </div>
+    </section>
+
+    <!-- Credentials Manager Card -->
+    <section class="credentials-card glass">
+      <div class="credentials-header" id="btnToggleCreds">
+        <div class="credentials-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="key-icon">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          <span>Auto-fill Credentials</span>
+        </div>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="chevron-icon" id="credsChevron">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </div>
+      <div class="credentials-body collapsed" id="credsBody">
+        <p class="creds-help">Fills credentials directly to bypass Chrome's autofill security block and log in instantly.</p>
+        <div class="input-group">
+          <input type="text" id="credsName" placeholder="Display Name (optional)" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <input type="text" id="credsUser" placeholder="Username / Identifier" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <input type="password" id="credsPass" placeholder="Password" autocomplete="off">
+        </div>
+        <button class="btn-save-creds" id="btnSaveCreds">Save Credentials</button>
+        <div class="save-status" id="saveStatus"></div>
+      </div>
+    </section>
+
+    <!-- Activity Log Section -->
+    <section class="log-section">
+      <div class="log-header">
+        <h2>Activity Log</h2>
+        <button class="btn-clear" id="btnClearLogs">Clear</button>
+      </div>
+      <div class="log-container glass" id="logContainer">
+        <!-- Logs loaded dynamically -->
+        <div class="empty-state" id="emptyState">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 8v4"/>
+            <path d="M12 16h.01"/>
+          </svg>
+          <p>No activity recorded yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span class="author">Antigravity Plugin</span>
+      <span class="indicator-link" id="settingsLink">meet.callontv.com</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
